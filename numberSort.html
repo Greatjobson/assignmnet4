@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Sorting Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        select {
+            padding: 8px;
+            width: 100%;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+        .error.show {
+            display: block;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Number Sorting Tool</h2>
+<form id="numberForm">
+    <div class="form-group">
+        <label for="numbers">Enter numbers (separated by commas):</label>
+        <input type="text" id="numbers" name="numbers" placeholder="e.g., 5, 2, 9, 1">
+        <div id="numbersError" class="error"></div>
+    </div>
+    <div class="form-group">
+        <label for="sortOrder">Sort Order:</label>
+        <select id="sortOrder" name="sortOrder">
+            <option value="ascending">Ascending</option>
+            <option value="descending">Descending</option>
+        </select>
+    </div>
+    <button type="submit">Sort Numbers</button>
+</form>
+<div id="result"></div>
+
+<script>
+    // Get DOM elements
+    const form = document.getElementById('numberForm');
+    const numbersInput = document.getElementById('numbers');
+    const sortOrder = document.getElementById('sortOrder');
+    const numbersError = document.getElementById('numbersError');
+    const resultDiv = document.getElementById('result');
+
+    // Form submission handler
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Reset previous error and result
+        numbersError.classList.remove('show');
+        numbersError.textContent = '';
+        resultDiv.textContent = '';
+
+        // Get input value
+        const inputText = numbersInput.value.trim();
+
+        // Check if input is empty
+        if (!inputText) {
+            numbersError.textContent = 'Please enter at least one number';
+            numbersError.classList.add('show');
+            return;
+        }
+
+        // Split and validate numbers
+        const numberArray = inputText.split(',')
+            .map(item => {
+                const trimmed = item.trim();
+                return trimmed ? parseFloat(trimmed) : NaN;
+            });
+
+        // Check for invalid numbers
+        if (numberArray.length === 0 || numberArray.some(isNaN)) {
+            numbersError.textContent = 'Please enter valid numbers separated by commas';
+            numbersError.classList.add('show');
+            return;
+        }
+
+        // Sort numbers based on selected order
+        const sortedArray = numberArray.sort((a, b) => {
+            return sortOrder.value === 'ascending' ? a - b : b - a;
+        });
+
+        // Display sorted result
+        resultDiv.textContent = `Sorted numbers: ${sortedArray.join(', ')}`;
+
+        // Clear input
+        numbersInput.value = '';
+    });
+
+    // Real-time input validation
+    numbersInput.addEventListener('input', () => {
+        const inputText = numbersInput.value.trim();
+        numbersError.classList.remove('show');
+        numbersError.textContent = '';
+
+        if (inputText) {
+            const numberArray = inputText.split(',')
+                .map(item => {
+                    const trimmed = item.trim();
+                    return trimmed ? parseFloat(trimmed) : NaN;
+                });
+
+            if (numberArray.some(isNaN)) {
+                numbersError.textContent = 'Please enter valid numbers separated by commas';
+                numbersError.classList.add('show');
+            }
+        }
+    });
+</script>
+</body>
+</html>

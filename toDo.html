@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6, #dee2e6);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .todo-container {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            transition: 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #ced4da;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+        }
+
+        button {
+            width: 100px;
+            padding: 12px 18px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            touch-action: manipulation;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 10px;
+            font-size: 17px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        li:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            color: #868e96;
+            opacity: 0.8;
+        }
+
+        .task-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .complete-btn, .delete-btn {
+            width: 90px;
+            padding: 6px 10px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        .complete-btn {
+            background: #28a745;
+        }
+
+        .complete-btn:hover {
+            background: #218838;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+        @media (max-width: 480px) {
+            .todo-container {
+                padding: 20px;
+            }
+
+            button, .complete-btn, .delete-btn {
+                width: 80px;
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="todo-container">
+    <h1>To-Do List</h1>
+
+    <div class="input-area">
+        <input type="text" id="taskInput">
+        <button id="addBtn">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    addBtn.addEventListener("click", () => {
+        const taskText = taskInput.value.trim();
+
+        if (taskText === "") {
+            alert("task name");
+            return;
+        }
+
+        const li = document.createElement("li");
+        const taskSpan = document.createElement("span");
+        taskSpan.textContent = taskText;
+
+        const btnContainer = document.createElement("div");
+        btnContainer.classList.add("task-buttons");
+
+        const completeBtn = document.createElement("button");
+        completeBtn.textContent = "Complete";
+        completeBtn.classList.add("complete-btn");
+        completeBtn.addEventListener("click", () => {
+            li.classList.toggle("completed");
+            completeBtn.textContent = li.classList.contains("completed") ? "Undo" : "Complete";
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.classList.add("delete-btn");
+        delBtn.addEventListener("click", () => li.remove());
+
+        btnContainer.appendChild(completeBtn);
+        btnContainer.appendChild(delBtn);
+        li.appendChild(taskSpan);
+        li.appendChild(btnContainer);
+        taskList.appendChild(li);
+        taskInput.value = "";
+    });
+</script>
+</body>
+</html>

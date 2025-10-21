@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Color Changer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.5s ease;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Background Color Changer</h1>
+<button id="colorBtn">Change Background Color</button>
+
+<script>
+    // Array of predefined colors
+    const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeead', '#d4a5a5'];
+    let currentColorIndex = 0;
+
+    // Get button element
+    const colorBtn = document.getElementById('colorBtn');
+
+    // Add click event listener to change background color
+    colorBtn.addEventListener('click', () => {
+        // Update to next color in the array
+        currentColorIndex = (currentColorIndex + 1) % colors.length;
+
+        // Change background color
+        document.body.style.backgroundColor = colors[currentColorIndex];
+    });
+</script>
+</body>
+</html>
